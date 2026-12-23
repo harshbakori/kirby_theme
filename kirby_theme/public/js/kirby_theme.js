@@ -11,11 +11,12 @@
 
   function injectToggle() {
     if (document.getElementById('kirby-theme-toggle')) return;
-    const target =
-      document.querySelector('.navbar .navbar-nav') ||
-      document.querySelector('.page-head .page-actions') ||
-      document.querySelector('header .flex') ||
-      document.querySelector('.body-sidebar-bottom');
+
+    // v15: place next to notifications/user menu on the far right of .navbar (never in breadcrumbs)
+    const v15UserMenu = document.querySelector('.navbar .dropdown-navbar-user');
+    // v16: place in the left sidebar footer (.body-sidebar-bottom)
+    const v16SidebarBottom = document.querySelector('.body-sidebar-bottom');
+    const target = v15UserMenu ? v15UserMenu.parentElement : v16SidebarBottom;
     if (!target) return;
 
     const btn = document.createElement('button');
@@ -28,11 +29,11 @@
       applyTheme(current === 'dark' ? 'light' : 'dark');
     };
 
-    if (target.classList.contains('navbar-nav')) {
+    if (v15UserMenu) {
       const li = document.createElement('li');
       li.className = 'nav-item d-flex align-items-center';
       li.appendChild(btn);
-      target.prepend(li);
+      target.insertBefore(li, v15UserMenu);
     } else {
       target.prepend(btn);
     }
