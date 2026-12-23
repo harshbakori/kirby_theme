@@ -156,22 +156,22 @@ h1, h2, h3, h4, h5 {
 }
 
 .layout-side-section {
-  padding-left: 12px !important;
-  padding-right: 0 !important;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
   transition: width 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
 }
 
 body[data-route^=Form] .layout-side-section,
 .layout-side-section.right {
   height: auto !important;
-  max-height: calc(100vh - var(--page-head-height, 48px) - 24px) !important;
-  top: calc(var(--page-head-height, 48px) + 14px) !important;
+  max-height: calc(100vh - var(--navbar-height, 0px) - var(--page-head-height, 48px) - 24px) !important;
+  top: calc(var(--navbar-height, 0px) + var(--page-head-height, 48px) + 14px) !important;
   align-self: flex-start !important;
 }
 
 .layout-side-section .form-sidebar {
   width: 100% !important;
-  max-width: var(--form-sidebar-width, 277px) !important;
+  max-width: 100% !important;
 }
 
 .layout-main-section-wrapper {
@@ -293,7 +293,7 @@ body[data-route^=Form] .layout-side-section,
   margin-bottom: 12px !important;
 }
 
-/* Form Tabs (no double border, frosted when sticky, wraps cleanly) */
+/* Form Tabs (v15 + v16 sticky offset, no double border, wraps cleanly) */
 .form-tabs-list {
   background: var(--sidebar-bg) !important;
   backdrop-filter: var(--glass-blur) !important;
@@ -302,7 +302,7 @@ body[data-route^=Form] .layout-side-section,
   border-radius: 14px !important;
   padding: 5px 8px !important;
   margin-bottom: 16px !important;
-  top: 52px !important;
+  top: calc(var(--navbar-height, 0px) + var(--page-head-height, 48px) + 4px) !important;
   z-index: 15 !important;
 }
 
