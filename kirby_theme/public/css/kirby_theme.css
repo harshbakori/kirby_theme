@@ -320,7 +320,7 @@ body:has(.navbar)[data-route^=Form] .layout-side-section {
 }
 
 body:has(.navbar) .form-tabs-list {
-  top: calc(var(--navbar-height, 48px) + 8px) !important;
+  top: var(--navbar-height, 48px) !important;
 }
 
 .form-tabs-list .nav,
