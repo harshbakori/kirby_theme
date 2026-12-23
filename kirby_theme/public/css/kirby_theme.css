@@ -1,0 +1,582 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* Kirby Apple Glass Theme (Light & Dark + Clean Borders) — Frappe v15 */
+:root,
+[data-theme="light"] {
+  --font-stack: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', sans-serif;
+  --font-monospace: 'SF Mono', 'JetBrains Mono', ui-monospace, monospace;
+  --bg-color: #eef2f7;
+  --fg-color: rgba(255, 255, 255, 0.78);
+  --card-bg: rgba(255, 255, 255, 0.78);
+  --sidebar-bg: rgba(255, 255, 255, 0.88);
+  --control-bg: rgba(255, 255, 255, 0.72);
+  --control-bg-on-gray: rgba(255, 255, 255, 0.8);
+  --border-color: rgba(15, 23, 42, 0.1);
+  --hairline-border: rgba(15, 23, 42, 0.1);
+  --input-border: rgba(15, 23, 42, 0.18);
+  --subtle-fg: rgba(15, 23, 42, 0.05);
+  --text-color: #0f172a;
+  --text-muted: #64748b;
+  --primary: #007aff;
+  --btn-primary: #007aff;
+  --glass-blur: blur(20px) saturate(180%);
+  --glass-shadow: 0 8px 28px -10px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --mesh-bg:
+    radial-gradient(at 12% 10%, rgba(191, 219, 254, 0.55) 0px, transparent 50%),
+    radial-gradient(at 88% 15%, rgba(221, 214, 254, 0.45) 0px, transparent 50%),
+    radial-gradient(at 50% 90%, rgba(209, 250, 229, 0.35) 0px, transparent 55%),
+    #eef2f7;
+}
+
+[data-theme="dark"] {
+  --bg-color: #090b10;
+  --fg-color: rgba(24, 26, 34, 0.76);
+  --card-bg: rgba(24, 26, 34, 0.76);
+  --sidebar-bg: rgba(17, 19, 26, 0.9);
+  --control-bg: rgba(34, 38, 50, 0.85);
+  --control-bg-on-gray: rgba(34, 38, 50, 0.9);
+  --border-color: rgba(255, 255, 255, 0.13);
+  --hairline-border: rgba(255, 255, 255, 0.13);
+  --input-border: rgba(255, 255, 255, 0.24);
+  --subtle-fg: rgba(255, 255, 255, 0.07);
+  --text-color: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary: #0a84ff;
+  --btn-primary: #0a84ff;
+  --glass-blur: blur(22px) saturate(180%);
+  --glass-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --mesh-bg:
+    radial-gradient(at 15% 10%, rgba(30, 58, 138, 0.38) 0px, transparent 50%),
+    radial-gradient(at 85% 18%, rgba(88, 28, 135, 0.3) 0px, transparent 50%),
+    radial-gradient(at 50% 92%, rgba(15, 118, 110, 0.22) 0px, transparent 55%),
+    #090b10;
+}
+
+body {
+  font-family: var(--font-stack);
+  font-size: 13.5px !important;
+  line-height: 1.45;
+  background: var(--mesh-bg) fixed !important;
+  color: var(--text-color) !important;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Apple Spring Animations */
+@keyframes kirbyGlassEnter {
+  from { opacity: 0; transform: translateY(14px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes kirbyCardStagger {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes kirbyRowSlide {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes kirbySidebarSlide {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes kirbyPop {
+  from { opacity: 0; transform: scale(0.95) translateY(-6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.kirby-enter {
+  animation: kirbyGlassEnter 300ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.kirby-card-anim {
+  animation: kirbyCardStagger 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.kirby-row-anim {
+  animation: kirbyRowSlide 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Floating Frosted Glass Navbar & Sticky Page Head */
+.navbar {
+  background: var(--sidebar-bg) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border-bottom: 1px solid var(--hairline-border) !important;
+  box-shadow: none !important;
+}
+
+.page-head {
+  background: var(--sidebar-bg) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border: 1px solid var(--hairline-border) !important;
+  border-top: none !important;
+  border-radius: 0 0 14px 14px !important;
+  margin: 0 0 14px 0 !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+.page-head .title-text {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--text-color) !important;
+}
+
+.form-section .section-head {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--text-color) !important;
+}
+
+h1, h2, h3, h4, h5 {
+  color: var(--text-color) !important;
+}
+
+/* Left & Right Sidebars (Desktop Floating Glass Islands) */
+.body-sidebar {
+  background: var(--sidebar-bg) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border: 1px solid var(--hairline-border) !important;
+  border-radius: 16px !important;
+  margin: 10px 0 10px 10px !important;
+  height: calc(100vh - 20px) !important;
+  box-shadow: var(--glass-shadow) !important;
+  transition: width 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.layout-side-section {
+  padding-left: 12px !important;
+  padding-right: 0 !important;
+  transition: width 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+}
+
+body[data-route^=Form] .layout-side-section,
+.layout-side-section.right {
+  height: auto !important;
+  max-height: calc(100vh - var(--page-head-height, 48px) - 24px) !important;
+  top: calc(var(--page-head-height, 48px) + 14px) !important;
+  align-self: flex-start !important;
+}
+
+.layout-side-section .form-sidebar {
+  width: 100% !important;
+  max-width: var(--form-sidebar-width, 277px) !important;
+}
+
+.layout-main-section-wrapper {
+  padding-left: 14px !important;
+  padding-right: 14px !important;
+}
+
+.layout-side-section .desk-sidebar,
+.layout-side-section .list-sidebar,
+.layout-side-section .form-sidebar {
+  background: var(--sidebar-bg) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border: 1px solid var(--hairline-border) !important;
+  border-radius: 16px !important;
+  padding: 12px !important;
+  box-shadow: var(--glass-shadow) !important;
+  animation: kirbySidebarSlide 200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.layout-side-section .sidebar-item-container .desk-sidebar-item,
+.layout-side-section .standard-sidebar-item {
+  border-radius: 10px;
+  color: var(--text-muted) !important;
+  padding: 6px 10px;
+  transition: background-color 150ms ease, transform 150ms ease, color 150ms ease;
+}
+
+.layout-side-section .sidebar-item-container .desk-sidebar-item:hover,
+.layout-side-section .standard-sidebar-item:hover {
+  background-color: var(--subtle-fg) !important;
+  color: var(--text-color) !important;
+  transform: translateX(2px);
+}
+
+.layout-side-section .sidebar-item-container .desk-sidebar-item.selected,
+.layout-side-section .standard-sidebar-item.selected {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--hairline-border) !important;
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.08);
+  color: var(--text-color) !important;
+  font-weight: 600;
+}
+
+.sidebar-label,
+.sidebar-section .sidebar-item-label {
+  color: var(--text-color) !important;
+}
+
+/* Transparent layout wrapper so nested cards never get double borders */
+.layout-main-section {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* Glass Bento Cards */
+.widget,
+.form-page .form-section.card-section,
+.form-dashboard,
+.frappe-list .result,
+.comment-box,
+.new-timeline .timeline-item .timeline-content {
+  background: var(--card-bg) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border: 1px solid var(--hairline-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--glass-shadow) !important;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.form-page .form-section.card-section {
+  margin-bottom: 16px !important;
+  padding: 14px 18px !important;
+  overflow-x: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.form-footer,
+.form-footer .after-save {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.comment-box {
+  padding: 16px 20px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-bottom: 16px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.widget:hover,
+.form-page .form-section.card-section:hover,
+.comment-box:hover {
+  transform: translateY(-2px);
+  border-color: rgba(10, 132, 255, 0.38) !important;
+  box-shadow: 0 14px 32px -12px rgba(10, 132, 255, 0.16), var(--glass-shadow) !important;
+}
+
+/* Form Column & Input Spacing + Overflow Fix */
+.form-page .form-section.card-section .section-body,
+.form-page .form-section.card-section .form-column {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.form-page .form-section.card-section .form-column {
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
+
+.form-page .frappe-control {
+  margin-bottom: 12px !important;
+}
+
+/* Form Tabs (no double border, frosted when sticky, wraps cleanly) */
+.form-tabs-list {
+  background: var(--sidebar-bg) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border: 1px solid var(--hairline-border) !important;
+  border-radius: 14px !important;
+  padding: 5px 8px !important;
+  margin-bottom: 16px !important;
+  top: 52px !important;
+  z-index: 15 !important;
+}
+
+.form-tabs-list .nav,
+.form-tabs-list .form-tabs {
+  border-bottom: none !important;
+  flex-wrap: wrap !important;
+  gap: 4px 6px;
+}
+
+.form-tabs-list .nav-link {
+  white-space: nowrap;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 5px 9px !important;
+  font-size: 12.5px !important;
+  color: var(--text-muted) !important;
+  transition: background-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.form-tabs-list .nav-link:hover {
+  background: var(--subtle-fg) !important;
+  color: var(--text-color) !important;
+}
+
+.form-tabs-list .nav-link.active {
+  background: var(--subtle-fg) !important;
+  color: var(--text-color) !important;
+  font-weight: 600;
+}
+
+/* List View Rows */
+.list-row-head {
+  background: var(--subtle-fg) !important;
+  border-bottom: 1px solid var(--hairline-border) !important;
+  color: var(--text-muted) !important;
+}
+
+.list-row-container {
+  border-bottom: 1px solid var(--hairline-border) !important;
+  color: var(--text-color) !important;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.list-row-container:hover {
+  background-color: var(--subtle-fg) !important;
+  transform: translateX(3px);
+}
+
+/* Inputs, Selects, Checkboxes & Comment Editor */
+.form-control,
+.input-with-feedback,
+.like-disabled-input,
+.comment-box .ql-editor {
+  font-size: 13px !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--input-border) !important;
+  background-color: var(--control-bg) !important;
+  color: var(--text-color) !important;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.form-control:hover,
+.input-with-feedback:hover {
+  border-color: rgba(10, 132, 255, 0.45) !important;
+}
+
+.form-control:focus,
+.input-with-feedback:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.2) !important;
+}
+
+input[type="checkbox"] {
+  border: 1.5px solid var(--input-border) !important;
+  background-color: var(--control-bg) !important;
+  border-radius: 5px !important;
+  flex-shrink: 0 !important;
+}
+
+.frappe-control .checkbox label,
+.frappe-control .checkbox .label-area {
+  white-space: normal !important;
+  line-height: 1.35 !important;
+  word-break: break-word !important;
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+.control-label {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--text-muted) !important;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  transition: transform 110ms ease, background-color 150ms ease, opacity 150ms ease !important;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.14);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #ffffff !important;
+}
+
+.btn-default,
+.btn-secondary {
+  background: var(--control-bg) !important;
+  border: 1px solid var(--input-border) !important;
+  color: var(--text-color) !important;
+}
+
+/* Modals, Dropdowns & Getting Started Floating Panel */
+.modal-content,
+.awesomplete > ul,
+.dropdown-menu,
+.onb-panel {
+  background: var(--sidebar-bg) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border: 1px solid var(--hairline-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--glass-shadow) !important;
+  color: var(--text-color) !important;
+  animation: kirbyPop 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.onb-panel {
+  animation: none !important;
+  transition: none !important;
+}
+
+.onb-panel *,
+.dropdown-menu > li > a,
+.dropdown-item,
+.awesomplete > ul > li {
+  color: var(--text-color) !important;
+}
+
+.dropdown-menu > li > a:hover,
+.dropdown-item:hover,
+.awesomplete > ul > li:hover,
+.awesomplete > ul > li[aria-selected="true"] {
+  background: var(--subtle-fg) !important;
+}
+
+/* Child Tables */
+.frappe-control[data-fieldtype="Table"] .form-grid {
+  border-radius: 12px !important;
+  border: 1px solid var(--input-border) !important;
+  background: var(--control-bg) !important;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.grid-heading-row {
+  background: var(--subtle-fg) !important;
+  border-bottom: 1px solid var(--hairline-border) !important;
+  color: var(--text-muted) !important;
+}
+
+.grid-row:hover {
+  background: var(--subtle-fg) !important;
+}
+
+/* Status Pills & Theme Toggle */
+.indicator-pill {
+  border-radius: 9999px !important;
+  font-weight: 500 !important;
+}
+
+.kirby-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid var(--input-border);
+  background: var(--control-bg);
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-right: 8px;
+  white-space: nowrap;
+  transition: transform 110ms ease, background-color 150ms ease;
+}
+
+.kirby-theme-toggle:hover {
+  background: var(--subtle-fg);
+}
+
+.kirby-theme-toggle:active {
+  transform: scale(0.95);
+}
+
+/* Mobile & Tablet Off-Canvas Sidebar + Responsive Polish */
+@media (max-width: 991.98px) {
+  .overlay-sidebar.opened,
+  .layout-side-section.opened {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 270px !important;
+    max-width: 84vw !important;
+    z-index: 1040 !important;
+    padding: 12px !important;
+    background: var(--sidebar-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border-right: 1px solid var(--hairline-border) !important;
+    overflow-y: auto !important;
+    box-shadow: 16px 0 40px -10px rgba(0, 0, 0, 0.35) !important;
+    animation: kirbySidebarSlide 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .layout-side-section .desk-sidebar,
+  .layout-side-section .list-sidebar,
+  .layout-side-section .form-sidebar {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    animation: none !important;
+  }
+
+  .layout-main-section-wrapper {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .form-tabs-list .nav,
+  .form-tabs-list .form-tabs {
+    flex-wrap: nowrap !important;
+  }
+
+  .page-head .page-actions {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .widget,
+  .form-page .form-section.card-section {
+    border-radius: 12px !important;
+  }
+
+  .frappe-list .result {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-dialog {
+    margin: 12px !important;
+  }
+
+  .kirby-theme-toggle {
+    padding: 3px 8px;
+    font-size: 11px;
+    margin-right: 4px;
+  }
+}
