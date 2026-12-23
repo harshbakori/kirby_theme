@@ -176,9 +176,10 @@ body[data-route^=Form] .layout-side-section,
   align-self: flex-start !important;
 }
 
+/* On Frappe v15 (.navbar present), .layout-side-section is relative; do not push it down with top */
 body:has(.navbar)[data-route^=Form] .layout-side-section {
-  max-height: calc(100vh - var(--navbar-height, 60px) - var(--page-head-height, 50px) - 24px) !important;
-  top: calc(var(--navbar-height, 60px) + var(--page-head-height, 50px) + 14px) !important;
+  max-height: none !important;
+  top: 0 !important;
 }
 
 .layout-side-section .form-sidebar {
@@ -319,7 +320,7 @@ body:has(.navbar)[data-route^=Form] .layout-side-section {
 }
 
 body:has(.navbar) .form-tabs-list {
-  top: calc(var(--navbar-height, 60px) + var(--page-head-height, 50px) + 8px) !important;
+  top: calc(var(--navbar-height, 48px) + 8px) !important;
 }
 
 .form-tabs-list .nav,
@@ -462,7 +463,10 @@ input[type="checkbox"]:checked {
 }
 
 .page-head:has(.dropdown-menu.show),
-.navbar:has(.dropdown-menu.show),
+.navbar:has(.dropdown-menu.show) {
+  z-index: 1060 !important;
+}
+
 .form-section.card-section:has(.dropdown-menu.show),
 .widget:has(.dropdown-menu.show),
 .list-row-container:has(.dropdown-menu.show),
