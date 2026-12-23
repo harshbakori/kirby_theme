@@ -672,6 +672,21 @@ input[type="checkbox"]:checked {
   transform: scale(0.95);
 }
 
+/* Widen Frappe v15 left sidebar from cramped col-lg-2 (~188px) to 230px */
+@media (min-width: 992px) {
+  body:has(.navbar) .layout-main > .layout-side-section {
+    flex: 0 0 230px !important;
+    max-width: 230px !important;
+    padding-left: 4px !important;
+    padding-right: 12px !important;
+  }
+
+  body:has(.navbar) .layout-main > .layout-main-section-wrapper {
+    flex: 1 1 0% !important;
+    max-width: calc(100% - 230px) !important;
+  }
+}
+
 /* Mobile & Tablet Off-Canvas Sidebar + Responsive Polish */
 @media (max-width: 991.98px) {
   .overlay-sidebar.opened,
