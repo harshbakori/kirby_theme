@@ -42,7 +42,7 @@
   --border-color: rgba(255, 255, 255, 0.13);
   --hairline-border: rgba(255, 255, 255, 0.13);
   --input-border: rgba(255, 255, 255, 0.24);
-  --subtle-fg: rgba(255, 255, 255, 0.07);
+  --subtle-fg: rgba(255, 255, 255, 0.12);
   --text-color: #f8fafc;
   --text-muted: #94a3b8;
   --primary: #0a84ff;
@@ -163,8 +163,8 @@ h1, h2, h3, h4, h5 {
 }
 
 .layout-side-section {
-  padding-left: 10px !important;
-  padding-right: 10px !important;
+  padding-left: 6px !important;
+  padding-right: 6px !important;
   transition: width 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
 }
 
@@ -200,16 +200,22 @@ body:has(.navbar)[data-route^=Form] .layout-side-section {
   -webkit-backdrop-filter: var(--glass-blur) !important;
   border: 1px solid var(--hairline-border) !important;
   border-radius: 16px !important;
-  padding: 12px !important;
+  padding: 8px !important;
+  width: 100% !important;
   box-shadow: var(--glass-shadow) !important;
   animation: kirbySidebarSlide 200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+body:has(.navbar) .layout-side-section .desk-sidebar {
+  max-height: calc(100vh - var(--navbar-height, 48px) - var(--page-head-height, 60px) - 28px) !important;
+  overflow-y: auto !important;
 }
 
 .layout-side-section .sidebar-item-container .desk-sidebar-item,
 .layout-side-section .standard-sidebar-item {
   border-radius: 10px;
   color: var(--text-muted) !important;
-  padding: 6px 10px;
+  padding: 6px 8px !important;
   transition: background-color 150ms ease, transform 150ms ease, color 150ms ease;
 }
 
