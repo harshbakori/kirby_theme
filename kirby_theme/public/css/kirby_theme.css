@@ -192,6 +192,15 @@ body:has(.navbar)[data-route^=Form] .layout-side-section {
   padding-right: 14px !important;
 }
 
+.layout-side-section .list-sidebar:has(.desk-sidebar) {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
 .layout-side-section .desk-sidebar,
 .layout-side-section .list-sidebar,
 .layout-side-section .form-sidebar {
@@ -287,12 +296,45 @@ body:has(.navbar) .layout-side-section .desk-sidebar {
   box-sizing: border-box !important;
 }
 
-.widget:hover,
+.widget:not(.spacer):not(.onboarding-widget-box):not(.dashboard-widget-box):hover,
 .form-page .form-section.card-section:hover,
 .comment-box:hover {
   transform: translateY(-2px);
   border-color: rgba(10, 132, 255, 0.38) !important;
   box-shadow: 0 14px 32px -12px rgba(10, 132, 255, 0.16), var(--glass-shadow) !important;
+}
+
+/* Workspace Widgets: keep spacer invisible, give shortcuts & link cards proper padding */
+.widget.spacer,
+.widget.spacer:hover {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.widget.shortcut-widget-box {
+  padding: 10px 14px !important;
+  min-height: 44px !important;
+  align-items: center !important;
+}
+
+.widget.links-widget-box {
+  padding: 16px 18px !important;
+}
+
+.widget.links-widget-box .link-item {
+  border-radius: 8px !important;
+  padding: 5px 8px !important;
+  margin-left: 0 !important;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.widget.links-widget-box .link-item:hover {
+  background: var(--subtle-fg) !important;
+  transform: translateX(2px);
 }
 
 /* Form Column & Input Spacing + Overflow Fix */

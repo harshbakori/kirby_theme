@@ -60,7 +60,7 @@
       void page.offsetWidth;
       page.classList.add('kirby-enter');
     }
-    staggerElements('.form-page .tab-pane.active .form-section.card-section, .form-page .form-body > .form-section.card-section, .widget', 'kirby-card-anim', 35, 10);
+    staggerElements('.form-page .tab-pane.active .form-section.card-section, .form-page .form-body > .form-section.card-section, .widget:not(.spacer)', 'kirby-card-anim', 35, 10);
     staggerElements('.list-row-container', 'kirby-row-anim', 18, 15);
   }
 
